@@ -1,0 +1,95 @@
+{
+    "app": {
+        "name": "Freddie Feedback",
+        "description": "Freddie Feedback is bedoeld om terugkerende feedback op Canvas-opdrachten te bundelen voor een presentatie in de klas."
+    },
+    "login": {
+        "eyebrow": "Freddie Feedback",
+        "title": "Veelvoorkomende feedback terugkoppelen aan de klas",
+        "description": "Freddie zal de feedback die je al gaf op Canvas-opdrachten bundelen in een presentatie voor je klas.",
+        "demoTitle": "Voorbeeldomgeving",
+        "demoDescription": "Deze omgeving toont voorbeeldcursussen en -opdrachten. Canvas is niet gekoppeld. Je kunt hier nog geen feedback ophalen of presentaties maken.",
+        "continue": "Bekijk voorbeeldcursussen",
+        "overviewLabel": "Beoogde werkwijze van Freddie",
+        "signalsLabel": "Hoe werkt Freddie?",
+        "signals": [
+            "Terugkerende feedback bundelen",
+            "Thema's en voorbeelden tonen",
+            "Een presentatie voor de klas maken"
+        ]
+    },
+    "navigation": {
+        "ariaLabel": "Hoofdnavigatie",
+        "courses": "Cursussen",
+        "demo": "Voorbeeldomgeving",
+        "footer": "Deze omgeving gebruikt voorbeeldgegevens. Canvas is niet gekoppeld."
+    },
+    "courses": {
+        "eyebrow": "Voorbeeldomgeving",
+        "title": "Voorbeeldcursussen",
+        "description": "Kies een voorbeeldcursus om de bijbehorende voorbeeldopdrachten te bekijken.",
+        "assignmentCount": "{count} voorbeeldopdrachten"
+    },
+    "course": {
+        "back": "Alle cursussen",
+        "description": "Kies een voorbeeldopdracht om de beschikbare informatie te bekijken.",
+        "assignments": "Opdrachten",
+        "exampleCount": "{count} voorbeeldopdrachten",
+        "submissionCount": "{count} voorbeeldinzendingen"
+    },
+    "assignment": {
+        "eyebrow": "Feedbackwerkruimte",
+        "statusHeading": "Feedback ophalen en samenvatten kan nog niet",
+        "statusDescription": "Canvas is niet gekoppeld. Dit scherm toont alleen voorbeeldgegevens. Feedback uit Canvas ophalen en er een presentatie van maken kan nog niet.",
+        "submissionLabel": "Inzendingen",
+        "exampleCount": "{count} voorbeeldinzendingen",
+        "sourceLabel": "Bron",
+        "sourceValue": "Niet gekoppeld in deze omgeving",
+        "retentionLabel": "Opslag",
+        "retentionValue": "In deze omgeving worden geen gegevens opgeslagen."
+    },
+    "mockData": {
+        "courses": [
+            {
+                "id": "demo-course-101",
+                "code": "DEMO-101",
+                "title": "Feedback in de praktijk",
+                "period": "Voorbeeldcursus",
+                "assignments": [
+                    {
+                        "id": "reflection-paper",
+                        "title": "Reflectie op lesobservatie",
+                        "dueLabel": "Voorbeeldopdracht",
+                        "submissionCount": 18
+                    },
+                    {
+                        "id": "lesson-design",
+                        "title": "Een activerend lesontwerp",
+                        "dueLabel": "Voorbeeldopdracht",
+                        "submissionCount": 22
+                    }
+                ]
+            },
+            {
+                "id": "demo-course-204",
+                "code": "DEMO-204",
+                "title": "Didactiek en leerontwerp",
+                "period": "Voorbeeldcursus",
+                "assignments": [
+                    {
+                        "id": "learning-goals",
+                        "title": "Leerdoelen formuleren",
+                        "dueLabel": "Voorbeeldopdracht",
+                        "submissionCount": 16
+                    },
+                    {
+                        "id": "assessment-plan",
+                        "title": "Een plan voor evaluatie",
+                        "dueLabel": "Voorbeeldopdracht",
+                        "submissionCount": 20
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,31 @@
+.typography__title {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+.typography__title--level-1 {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-5xl);
+    line-height: 1.12;
+}
+
+.typography__title--level-2 {
+    font-size: var(--font-size-xl);
+    line-height: 1.25;
+}
+
+.typography__eyebrow {
+    margin: 0;
+    color: var(--color-brand-strong);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+    .typography__title--level-1 {
+        font-size: var(--font-size-4xl);
+    }
+}
