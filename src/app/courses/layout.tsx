@@ -1,4 +1,4 @@
-import { Link } from "@/components";
+import { Button, Container, Link } from "@/components";
 import type { ReactNode } from "react";
 import { messages } from "@/messages";
 import styles from "./layout.module.css";
@@ -17,15 +17,13 @@ export default function CoursesLayout({ children }: { children: ReactNode }) {
           className={styles.workspace__nav}
           aria-label={messages.navigation.ariaLabel}
         >
-          <Link className={styles["workspace__nav-link"]} href="/courses">
-            {messages.navigation.courses}
-          </Link>
-          <span className={styles.workspace__demo}>
-            {messages.navigation.demo}
-          </span>
+          <Button href="/courses">{messages.navigation.courses}</Button>
+          <Button href="/sign-out">{messages.navigation.signOut}</Button>
         </nav>
       </header>
-      <main className={styles.workspace__main}>{children}</main>
+      <main className={styles.workspace__main}>
+        <Container>{children}</Container>
+      </main>
       <footer className={styles.workspace__footer}>
         {messages.navigation.footer}
       </footer>

@@ -1,35 +1,35 @@
 .course__back {
   display: inline-flex;
-  min-height: var(--space-11);
+  min-height: var(--space-4xl);
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-sm);
   color: var(--color-brand-strong);
   font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
-.course__back span {
+.course__back svg {
   color: var(--color-accent);
 }
 
 .course__heading {
-  margin: var(--space-8) 0 var(--space-12);
+  margin: var(--space-3xl) 0 var(--space-5xl);
 }
 
 .course__description {
-  max-width: var(--max-width-medium);
-  margin-top: var(--space-4);
+  max-width: var(--max-width-md);
+  margin-top: var(--space-lg);
   color: var(--color-text-muted);
   font-size: var(--font-size-base);
-  line-height: 1.6;
+  line-height: var(--line-height-relaxed);
 }
 
 .course__section-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-5);
-  padding-bottom: var(--space-3);
+  gap: var(--space-xl);
+  padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -49,11 +49,11 @@
 
 .course__link {
   display: grid;
-  grid-template-columns: var(--space-12) minmax(0, 1fr) var(--space-7);
+  grid-template-columns: var(--space-5xl) minmax(0, 1fr) var(--space-2xl);
   min-height: 108px;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-3);
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
   transition: background-color 160ms ease;
 }
 
@@ -69,7 +69,7 @@
 
 .course__details {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-sm);
 }
 
 .course__name {
@@ -80,13 +80,13 @@
 .course__arrow {
   color: var(--color-brand-strong);
   font-size: var(--font-size-xl);
-  text-align: right;
+  justify-self: end;
 }
 
 @media (max-width: 560px) {
   .course__link {
-    grid-template-columns: var(--space-7) minmax(0, 1fr) var(--space-6);
-    gap: var(--space-3);
+    grid-template-columns: var(--space-2xl) minmax(0, 1fr) var(--space-2xl);
+    gap: var(--space-md);
   }
 }
 

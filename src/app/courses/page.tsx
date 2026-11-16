@@ -1,4 +1,5 @@
 import { Eyebrow, Link, Subtitle, Title } from "@/components";
+import { PiArrowRight } from "react-icons/pi";
 import { formatMessage, messages } from "@/messages";
 import { mockCourses } from "../mock-data";
 import styles from "./page.module.css";
@@ -34,9 +35,11 @@ export default function CoursesPage() {
                   })}
                 </span>
               </span>
-              <span className={styles.courses__arrow} aria-hidden="true">
-                -&gt;
-              </span>
+              <PiArrowRight
+                className={styles.courses__arrow}
+                aria-hidden="true"
+                focusable="false"
+              />
             </Link>
           </li>
         ))}

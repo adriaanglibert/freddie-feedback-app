@@ -1,6 +1,6 @@
 :root {
   /* Base palette values. Semantic color variables below should reference these. */
-  --palette-white: #fff;
+  --palette-white: #fefefe;
   --palette-black: #000;
   --palette-gray-50: #f8f8f8;
   --palette-gray-100: #f0f0f0;
@@ -9,11 +9,13 @@
   --palette-gray-800: #404040;
   --palette-cyan-500: #00a5d9;
   --palette-blue-500: #0094f0;
+  --palette-blue-100: #d9effc;
   --palette-blue-700: #0177a2;
   --palette-blue-800: #007ecc;
   --palette-coral-500: #ff5a5f;
   --palette-orange-100: #fde1cc;
   --palette-orange-500: #f58732;
+  --palette-orange-700: #ff7912;
   --palette-yellow-200: #fcd688;
   --palette-yellow-500: #f9b425;
 
@@ -51,47 +53,42 @@
   --color-text: var(--palette-black);
   --color-text-muted: var(--palette-gray-800);
   --color-border: var(--palette-gray-300);
-  --color-brand: var(--palette-cyan-500);
-  --color-brand-strong: var(--palette-blue-700);
-  --color-brand-hover: var(--palette-blue-500);
+  --color-brand: var(--palette-orange-500);
+  --color-brand-strong: var(--palette-orange-700);
+  --color-brand-hover: var(--palette-orange-500);
   --color-brand-text: var(--palette-black);
-  --color-accent: var(--palette-orange-500);
-  --color-accent-subtle: var(--palette-orange-100);
+  --color-brand-contrast: var(--palette-white);
+  --color-accent: var(--palette-blue-500);
+  --color-accent-subtle: var(--palette-blue-100);
   --color-warning: var(--palette-yellow-500);
   --color-warning-subtle: var(--palette-yellow-200);
   --color-error: var(--palette-coral-500);
   --color-focus: var(--palette-blue-800);
 
   /* Semantic spacing variables. */
-  --space-0: var(--size-0);
-  --space-1: var(--size-1);
-  --space-2: var(--size-2);
-  --space-3: var(--size-3);
-  --space-4: var(--size-4);
-  --space-5: var(--size-6);
-  --space-6: var(--size-7);
-  --space-7: var(--size-8);
-  --space-8: var(--size-9);
-  --space-9: var(--size-10);
-  --space-10: var(--size-11);
-  --space-11: var(--size-12);
-  --space-12: var(--size-13);
-  --space-14: var(--size-14);
-  --space-16: var(--size-15);
-  --space-18: var(--size-16);
-  --space-20: var(--size-17);
-  --space-24: var(--size-19);
-  --space-30: var(--size-20);
+  --space-none: var(--size-0);
+  --space-xs: var(--size-1);
+  --space-sm: var(--size-2);
+  --space-md: var(--size-3);
+  --space-lg: var(--size-4);
+  --space-xl: var(--size-6);
+  --space-2xl: var(--size-7);
+  --space-3xl: var(--size-9);
+  --space-4xl: var(--size-11);
+  --space-5xl: var(--size-13);
+  --space-6xl: var(--size-15);
+  --space-7xl: var(--size-17);
 
   /* Semantic maximum-width variables. */
-  --max-width-page: var(--size-24);
-  --max-width-wide: var(--size-23);
-  --max-width-medium: var(--size-22);
-  --max-width-small: var(--size-21);
+  --max-width-xs: var(--size-21);
+  --max-width-md: var(--size-22);
+  --max-width-lg: var(--size-23);
+  --max-width-xl: var(--size-24);
 
   /* Semantic typography and font-size variables. */
   --font-body: var(--font-source-sans-pro);
   --font-display: var(--font-source-serif-pro);
+
   --font-size-xs: var(--size-3);
   --font-size-sm: var(--size-3-5);
   --font-size-base: var(--size-4);
@@ -103,6 +100,13 @@
   --font-size-5xl: var(--size-11);
   --font-size-6xl: var(--size-13);
   --font-size-display: var(--size-16);
+
+  /* Semantic line-height variables. */
+  --line-height-none: 1;
+  --line-height-tight: 1.15;
+  --line-height-sm: 1.25;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.6;
 
   /* Semantic radius variables. */
   --radius-none: var(--size-0);

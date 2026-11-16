@@ -1,4 +1,5 @@
 import { Eyebrow, Link, RunningText, Title } from "@/components";
+import { PiArrowLeft } from "react-icons/pi";
 import { notFound } from "next/navigation";
 import { formatMessage, messages } from "@/messages";
 import { getMockCourse, mockCourses } from "../../../../mock-data";
@@ -31,7 +32,8 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
   return (
     <div className={styles.assignment}>
       <Link className={styles.assignment__back} href={`/courses/${course.id}`}>
-        <span aria-hidden="true">&lt;-</span> {course.title}
+        <PiArrowLeft aria-hidden="true" focusable="false" />
+        {course.title}
       </Link>
       <div className={styles.assignment__heading}>
         <Eyebrow>{messages.assignment.eyebrow}</Eyebrow>

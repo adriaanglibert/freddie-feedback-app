@@ -1,4 +1,5 @@
 import { Eyebrow, Link, RunningText, Title } from "@/components";
+import { PiArrowLeft, PiArrowRight } from "react-icons/pi";
 import { notFound } from "next/navigation";
 import { formatMessage, messages } from "@/messages";
 import { getMockCourse, mockCourses } from "../../mock-data";
@@ -23,7 +24,8 @@ export default async function CoursePage({ params }: CoursePageProps) {
   return (
     <div className={styles.course}>
       <Link className={styles.course__back} href="/courses">
-        <span aria-hidden="true">&lt;-</span> {messages.course.back}
+        <PiArrowLeft aria-hidden="true" focusable="false" />
+        {messages.course.back}
       </Link>
       <div className={styles.course__heading}>
         <Eyebrow>{course.code}</Eyebrow>
@@ -58,9 +60,11 @@ export default async function CoursePage({ params }: CoursePageProps) {
                   })}
                 </span>
               </span>
-              <span className={styles.course__arrow} aria-hidden="true">
-                -&gt;
-              </span>
+              <PiArrowRight
+                className={styles.course__arrow}
+                aria-hidden="true"
+                focusable="false"
+              />
             </Link>
           </li>
         ))}

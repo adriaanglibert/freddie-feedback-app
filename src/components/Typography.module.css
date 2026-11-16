@@ -1,22 +1,23 @@
 .typography__title {
     margin: 0;
+    margin-bottom: var(--space-lg);
     font-weight: 600;
     text-wrap: balance;
 }
 
 .typography__title--level-1 {
-    margin-top: var(--space-3);
-    font-size: var(--font-size-5xl);
-    line-height: 1.12;
+    font-size: clamp(var(--font-size-4xl), 5cqi, var(--font-size-5xl));
+    line-height: var(--line-height-none);
 }
 
 .typography__title--level-2 {
     font-size: var(--font-size-xl);
-    line-height: 1.25;
+    line-height: var(--line-height-sm);
 }
 
 .typography__eyebrow {
     margin: 0;
+    margin-bottom: var(--space-xs);
     color: var(--color-brand-strong);
     font-size: var(--font-size-xs);
     font-weight: 700;
@@ -24,8 +25,19 @@
     text-transform: uppercase;
 }
 
-@media (max-width: 640px) {
-    .typography__title--level-1 {
-        font-size: var(--font-size-4xl);
-    }
+.typography__running-text {
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+}
+
+.typography__running-text--small {
+    font-size: var(--font-size-sm);
+}
+
+.typography__running-text--base {
+    font-size: var(--font-size-base);
+}
+
+.typography__running-text--large {
+    font-size: var(--font-size-lg);
 }

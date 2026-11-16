@@ -1,0 +1,12 @@
+.notice {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: var(--max-width-md);
+    padding: var(--space-lg) var(--space-xl);
+    border-left: var(--space-xs) solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-subtle);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}

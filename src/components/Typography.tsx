@@ -31,8 +31,24 @@ export function Subtitle(props: ComponentPropsWithoutRef<"p">) {
   return <p {...props} />;
 }
 
-export function RunningText(props: ComponentPropsWithoutRef<"p">) {
-  return <p {...props} />;
+type RunningTextProps = ComponentPropsWithoutRef<"p"> & {
+  size?: "small" | "base" | "large";
+};
+
+export function RunningText({
+  className,
+  size = "base",
+  ...props
+}: RunningTextProps) {
+  const runningTextClassName = [
+    styles["typography__running-text"],
+    styles[`typography__running-text--${size}`],
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return <p {...props} className={runningTextClassName} />;
 }
 
 export function Eyebrow({

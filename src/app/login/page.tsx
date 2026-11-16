@@ -1,46 +1,40 @@
-import { Eyebrow, Link, RunningText, Title } from "@/components";
+import {
+  Button,
+  Eyebrow,
+  Container,
+  NumberedList,
+  RunningText,
+  Title,
+} from "@/components";
+import { PiArrowRight } from "react-icons/pi";
 import { messages } from "@/messages";
 import styles from "./page.module.css";
 
 export default function LoginPage() {
   return (
     <main className={styles.login}>
-      <section className={styles.login__content}>
-        <Eyebrow>{messages.login.eyebrow}</Eyebrow>
+      <Container className={styles.login__container}>
+        <section className={styles.login__content}>
+          <Eyebrow>{messages.login.eyebrow}</Eyebrow>
 
-        <Title>{messages.login.title}</Title>
+          <Title>{messages.login.title}</Title>
 
-        <RunningText className={styles.login__description}>
-          {messages.login.description}
-        </RunningText>
+          <RunningText className={styles.login__description} size="large">
+            {messages.login.description}
+          </RunningText>
 
-        <div className={styles.login__notice} role="status">
-          <strong>{messages.login.demoTitle}</strong>
-          <span>{messages.login.demoDescription}</span>
-        </div>
+          <Button href="/courses" className={styles.login__actions}>
+            {messages.login.continue}
+            <PiArrowRight aria-hidden="true" focusable="false" />
+          </Button>
+        </section>
 
-        <Link className={styles.login__link} href="/courses">
-          {messages.login.continue} <span aria-hidden="true">-&gt;</span>
-        </Link>
-      </section>
-
-      <aside
-        className={styles.login__aside}
-        aria-label={messages.login.overviewLabel}
-      >
-        <Eyebrow className={styles["login__aside-label"]}>
-          {messages.login.signalsLabel}
-        </Eyebrow>
-
-        {messages.login.signals.map((signal, index) => (
-          <div className={styles.login__signal} key={signal}>
-            <span className={styles["login__signal-mark"]} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span>{signal}</span>
-          </div>
-        ))}
-      </aside>
+        <NumberedList
+          ariaLabel={messages.login.overviewLabel}
+          heading={messages.login.signalsLabel}
+          items={messages.login.signals}
+        />
+      </Container>
     </main>
   );
 }

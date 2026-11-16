@@ -1,0 +1,11 @@
+.container {
+    container-type: inline-size;
+    width: min(100% - var(--space-5xl), var(--max-width-xl));
+    margin-inline: auto;
+}
+
+@media (max-width: 720px) {
+    .container {
+        width: calc(100% - var(--space-4xl));
+    }
+}

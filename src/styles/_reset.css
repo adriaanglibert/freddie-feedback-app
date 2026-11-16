@@ -33,7 +33,7 @@ html {
 */
 body {
   min-height: 100%;
-  line-height: 1.5;
+  line-height: var(--line-height-base);
   -webkit-font-smoothing: antialiased;
 }
 

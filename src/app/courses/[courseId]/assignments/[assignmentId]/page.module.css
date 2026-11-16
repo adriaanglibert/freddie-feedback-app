@@ -1,40 +1,40 @@
 .assignment__back {
   display: inline-flex;
-  min-height: var(--space-11);
+  min-height: var(--space-4xl);
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-sm);
   color: var(--color-brand-strong);
   font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
-.assignment__back span {
+.assignment__back svg {
   color: var(--color-accent);
 }
 
 .assignment__heading {
-  max-width: var(--max-width-wide);
-  margin-top: var(--space-10);
+  max-width: var(--max-width-lg);
+  margin-top: var(--space-4xl);
 }
 
 .assignment__course {
-  margin-top: var(--space-3);
+  margin-top: var(--space-md);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
 
 .assignment__course span {
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-sm);
   color: var(--color-accent);
 }
 
 .assignment__notice {
   display: grid;
-  grid-template-columns: var(--space-12) minmax(0, 1fr);
-  gap: var(--space-4);
-  max-width: var(--max-width-wide);
-  margin-top: var(--space-12);
-  padding: var(--space-6) 0;
+  grid-template-columns: var(--space-5xl) minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: var(--max-width-lg);
+  margin-top: var(--space-5xl);
+  padding: var(--space-2xl) 0;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -46,24 +46,24 @@
 }
 
 .assignment__notice p {
-  max-width: var(--max-width-medium);
-  margin-top: var(--space-2);
+  max-width: var(--max-width-md);
+  margin-top: var(--space-sm);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-  line-height: 1.65;
+  line-height: var(--line-height-relaxed);
 }
 
 .assignment__details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: var(--max-width-wide);
-  margin-top: var(--space-7);
+  max-width: var(--max-width-lg);
+  margin-top: var(--space-2xl);
 }
 
 .assignment__detail {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg) var(--space-md) 0;
 }
 
 .assignment__detail dt {

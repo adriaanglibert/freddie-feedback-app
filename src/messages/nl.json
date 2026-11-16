@@ -5,22 +5,23 @@
     },
     "login": {
         "eyebrow": "Freddie Feedback",
-        "title": "Veelvoorkomende feedback terugkoppelen aan de klas",
-        "description": "Freddie zal de feedback die je al gaf op Canvas-opdrachten bundelen in een presentatie voor je klas.",
-        "demoTitle": "Voorbeeldomgeving",
-        "demoDescription": "Deze omgeving toont voorbeeldcursussen en -opdrachten. Canvas is niet gekoppeld. Je kunt hier nog geen feedback ophalen of presentaties maken.",
-        "continue": "Bekijk voorbeeldcursussen",
+        "title": "Veelvoorkomende feedback op een Canvas-opdracht terugkoppelen aan de klas.",
+        "description": "Freddie zal je globale- en criteria-specifieke feedback op een Canvas-opdracht bekijken, analyseren en samenvatten in een presentatie. Krijg eindelijk ruimte en tijd om klassikale feedback te geven, zonder de extra werklast.",
+        "continue": "Naar je Canvas-cursussen",
         "overviewLabel": "Beoogde werkwijze van Freddie",
         "signalsLabel": "Hoe werkt Freddie?",
         "signals": [
-            "Terugkerende feedback bundelen",
-            "Thema's en voorbeelden tonen",
-            "Een presentatie voor de klas maken"
+            "Geef feedback op een Canvas-opdracht, globaal of per rubric-criterium.",
+            "Selecteer via deze tool je cursussen en opdrachten en laat Freddie de feedback ophalen.",
+            "Freddie analyseert en bundelt vervolgens de opgehaalde feedback en maakt een overzicht.",
+            "Er wordt een presentatie gemaakt met meest voorkomende feedback.",
+            "De docent kan de presentatie gebruiken om klassikale feedback te geven."
         ]
     },
     "navigation": {
         "ariaLabel": "Hoofdnavigatie",
-        "courses": "Cursussen",
+        "courses": "Alle Cursussen",
+        "signOut": "Afmelden",
         "demo": "Voorbeeldomgeving",
         "footer": "Deze omgeving gebruikt voorbeeldgegevens. Canvas is niet gekoppeld."
     },
