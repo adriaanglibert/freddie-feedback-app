@@ -1,0 +1,29 @@
+.loading-fallback {
+    display: flex;
+    min-height: var(--space-4xl);
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-text-muted);
+}
+
+.loading-fallback__indicator {
+    width: var(--space-lg);
+    height: var(--space-lg);
+    flex: 0 0 auto;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: loading-fallback-spin 800ms linear infinite;
+}
+
+@keyframes loading-fallback-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-fallback__indicator {
+        animation: none;
+    }
+}

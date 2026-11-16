@@ -1,4 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project for a teacher-only feedback tool. It uses synthetic data until Canvas, IT, and privacy approvals are confirmed.
+
+## Canvas API mock
+
+Copy `.env.example` to `.env.local` for local development. The mock API is available only outside production and accepts synthetic teacher tokens.
+
+- `GET /api/v1/courses?enrollment_type=teacher&page=1&per_page=10` returns the authenticated teacher's courses, including completed enrollments, with Canvas-style pagination links.
+- `GET /api/v1/courses/{course_id}/assignments?page=1&per_page=10` returns assignments only when the course belongs to that teacher.
+- `getRecentTeacherAssignments()` in `src/lib/canvas/server.ts` aggregates the teacher's assignments and sorts by `updated_at` (falling back to `created_at`).
+
+Use the server-only Canvas client from Server Components or other server code; do not fetch teacher data from Client Components. To connect to Canvas later, set `API_URL` to the Canvas instance origin and pass the current teacher's server-held access token. Changing the URL alone does not provide Canvas authentication.
+
+The mock login and mock API do not implement real authentication. The app must not be considered teacher-restricted until Canvas sign-in and server-verified authorization are implemented.
+
+## Next.js
+
+This project uses Next.js. For local development, run:
 
 ## Getting Started
 

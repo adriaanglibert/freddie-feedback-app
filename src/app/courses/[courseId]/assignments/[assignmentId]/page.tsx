@@ -1,31 +1,59 @@
-import { Eyebrow, Link, RunningText, Title } from "@/components";
+import { Suspense } from "react";
+import {
+  Eyebrow,
+  Link,
+  LoadingFallback,
+  RunningText,
+  Title,
+} from "@/components";
 import { PiArrowLeft } from "react-icons/pi";
 import { notFound } from "next/navigation";
-import { formatMessage, messages } from "@/messages";
-import { getMockCourse, mockCourses } from "../../../../mock-data";
+import { messages } from "@/messages";
+import { getAllCourseAssignments, getTeacherCourse } from "@/lib/canvas/server";
+import { formatDate } from "@/utils/date";
 import styles from "./page.module.css";
 
 type AssignmentPageProps = {
   params: Promise<{ courseId: string; assignmentId: string }>;
 };
 
-export function generateStaticParams() {
-  return mockCourses.flatMap((course) =>
-    course.assignments.map((assignment) => ({
-      courseId: course.id,
-      assignmentId: assignment.id,
-    })),
+export default function AssignmentPage({ params }: AssignmentPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <LoadingFallback>{messages.assignment.loading}</LoadingFallback>
+      }
+    >
+      <AssignmentPageContent params={params} />
+    </Suspense>
   );
 }
 
-export default async function AssignmentPage({ params }: AssignmentPageProps) {
-  const { courseId, assignmentId } = await params;
-  const course = getMockCourse(courseId);
-  const assignment = course?.assignments.find(
-    (item) => item.id === assignmentId,
-  );
+async function AssignmentPageContent({ params }: AssignmentPageProps) {
+  const { courseId: courseIdParam, assignmentId: assignmentIdParam } =
+    await params;
+  const courseId = Number(courseIdParam);
+  const assignmentId = Number(assignmentIdParam);
 
-  if (!course || !assignment) {
+  if (
+    !Number.isSafeInteger(courseId) ||
+    courseId < 1 ||
+    !Number.isSafeInteger(assignmentId) ||
+    assignmentId < 1
+  ) {
+    notFound();
+  }
+
+  const course = await getTeacherCourse(courseId);
+
+  if (!course) {
+    notFound();
+  }
+
+  const assignments = await getAllCourseAssignments(course.id);
+  const assignment = assignments.find((item) => item.id === assignmentId);
+
+  if (!assignment) {
     notFound();
   }
 
@@ -33,13 +61,13 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     <div className={styles.assignment}>
       <Link className={styles.assignment__back} href={`/courses/${course.id}`}>
         <PiArrowLeft aria-hidden="true" focusable="false" />
-        {course.title}
+        {course.name}
       </Link>
       <div className={styles.assignment__heading}>
         <Eyebrow>{messages.assignment.eyebrow}</Eyebrow>
-        <Title>{assignment.title}</Title>
+        <Title>{assignment.name}</Title>
         <RunningText className={styles.assignment__course}>
-          {course.code} <span aria-hidden="true">/</span> {course.title}
+          {course.course_code} <span aria-hidden="true">/</span> {course.name}
         </RunningText>
       </div>
 
@@ -57,12 +85,18 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
 
       <dl className={styles.assignment__details}>
         <div className={styles.assignment__detail}>
-          <dt>{messages.assignment.submissionLabel}</dt>
+          <dt>{messages.assignment.dueDateLabel}</dt>
           <dd>
-            {formatMessage(messages.assignment.exampleCount, {
-              count: assignment.submissionCount,
-            })}
+            {assignment.due_at
+              ? formatDate(assignment.due_at, {
+                  dateStyle: "medium",
+                })
+              : messages.assignment.noDueDate}
           </dd>
+        </div>
+        <div className={styles.assignment__detail}>
+          <dt>{messages.assignment.pointsLabel}</dt>
+          <dd>{assignment.points_possible ?? messages.assignment.noPoints}</dd>
         </div>
         <div className={styles.assignment__detail}>
           <dt>{messages.assignment.sourceLabel}</dt>

@@ -1,0 +1,37 @@
+.pagination {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.pagination__link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-brand-strong);
+    font-weight: 600;
+}
+
+.pagination__link:last-of-type {
+    justify-self: end;
+}
+
+.pagination__placeholder {
+    min-height: 44px;
+}
+
+@media (max-width: 640px) {
+    .pagination {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .pagination__status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}

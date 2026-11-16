@@ -1,0 +1,8 @@
+.recent-assignments {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.recent-assignments__empty {
+  color: var(--color-text-muted);
+}

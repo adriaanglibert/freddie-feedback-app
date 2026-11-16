@@ -1,0 +1,11 @@
+.courses-error {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-lg);
+    max-width: var(--max-width-md);
+    padding-block: var(--space-5xl);
+}
+
+.courses-error p {
+    color: var(--color-text-muted);
+}

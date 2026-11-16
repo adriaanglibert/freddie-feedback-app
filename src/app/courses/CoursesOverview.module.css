@@ -1,0 +1,23 @@
+.courses-overview {
+    display: grid;
+    gap: var(--space-7xl);
+}
+
+.courses-overview__section {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.courses-overview__subheading {
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-4xl);
+    font-size: var(--font-size-lg);
+}
+
+.courses-overview__empty {
+    color: var(--color-text-muted);
+}
+
+.courses-overview__archive-group+.courses-overview__archive-group {
+    margin-top: var(--space-xl);
+}

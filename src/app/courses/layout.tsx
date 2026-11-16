@@ -17,6 +17,7 @@ export default function CoursesLayout({ children }: { children: ReactNode }) {
           </Button>
         </nav>
       </header>
+
       <main className={styles.workspace__main}>
         <Container>{children}</Container>
       </main>

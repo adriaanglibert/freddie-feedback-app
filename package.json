@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run mock-server & next dev",
+    "mock-server": "node mock-server.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
