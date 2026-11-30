@@ -18,19 +18,108 @@ import styles from "./CoursesOverview.module.css";
 
 type CoursesOverviewProps = {
   coursePage: TeacherCoursePage;
+  currentPage: number;
 };
 
-function groupByTerm(courses: CanvasCourse[]) {
-  const groups = new Map<string, CanvasCourse[]>();
+const ACADEMIC_YEAR_START_MONTH = 8;
+const ACADEMIC_YEAR_RANGE_PATTERN =
+  /\b((?:19|20)\d{2})\s*[-–/]\s*(\d{2}|(?:19|20)\d{2})\b/;
 
-  for (const course of courses) {
-    const termName = course.term?.name ?? messages.courses.unknownTerm;
-    const termCourses = groups.get(termName) ?? [];
-    termCourses.push(course);
-    groups.set(termName, termCourses);
+type AcademicYearGroup = {
+  startYear: number | null;
+  courses: CanvasCourse[];
+};
+
+function getAcademicYearStartFromText(value: string) {
+  const yearRange = ACADEMIC_YEAR_RANGE_PATTERN.exec(value);
+
+  if (!yearRange) {
+    return null;
   }
 
-  return [...groups.entries()];
+  const startYear = Number(yearRange[1]);
+  const abbreviatedEndYear = yearRange[2].length === 2;
+  let endYear = Number(yearRange[2]);
+
+  if (abbreviatedEndYear) {
+    endYear += Math.floor(startYear / 100) * 100;
+
+    if (endYear < startYear) {
+      endYear += 100;
+    }
+  }
+
+  return endYear === startYear + 1 ? startYear : null;
+}
+
+function getCourseAcademicYearStart(course: CanvasCourse) {
+  const yearInTermName = course.term?.name
+    ? getAcademicYearStartFromText(course.term.name)
+    : null;
+
+  if (yearInTermName !== null) {
+    return yearInTermName;
+  }
+
+  const yearInCourseName = getAcademicYearStartFromText(course.name);
+
+  if (yearInCourseName !== null) {
+    return yearInCourseName;
+  }
+
+  const termStart = course.term?.start_at ?? course.start_at;
+
+  if (!termStart) {
+    return null;
+  }
+
+  const startDate = new Date(termStart);
+
+  if (Number.isNaN(startDate.getTime())) {
+    return null;
+  }
+
+  const calendarYear = startDate.getUTCFullYear();
+
+  return startDate.getUTCMonth() >= ACADEMIC_YEAR_START_MONTH
+    ? calendarYear
+    : calendarYear - 1;
+}
+
+function getCurrentAcademicYearStart(now = new Date()) {
+  const calendarYear = now.getUTCFullYear();
+
+  return now.getUTCMonth() >= ACADEMIC_YEAR_START_MONTH
+    ? calendarYear
+    : calendarYear - 1;
+}
+
+function groupByAcademicYear(courses: CanvasCourse[]): AcademicYearGroup[] {
+  const groups = new Map<number | null, CanvasCourse[]>();
+
+  for (const course of courses) {
+    const startYear = getCourseAcademicYearStart(course);
+    const yearCourses = groups.get(startYear) ?? [];
+    yearCourses.push(course);
+    groups.set(startYear, yearCourses);
+  }
+
+  return [...groups.entries()]
+    .map(([startYear, yearCourses]) => ({
+      startYear,
+      courses: yearCourses,
+    }))
+    .sort((left, right) => {
+      if (left.startYear === null) {
+        return 1;
+      }
+
+      if (right.startYear === null) {
+        return -1;
+      }
+
+      return right.startYear - left.startYear;
+    });
 }
 
 function createCourseListItems(courses: CanvasCourse[]): ListItem[] {
@@ -43,24 +132,37 @@ function createCourseListItems(courses: CanvasCourse[]): ListItem[] {
   }));
 }
 
-export function CoursesOverview({ coursePage }: CoursesOverviewProps) {
+export function CoursesOverview({
+  coursePage,
+  currentPage,
+}: CoursesOverviewProps) {
   const favoriteCourseIds = new Set(coursePage.favoriteCourseIds);
-  const archivedCourseIds = new Set(coursePage.archivedCourseIds);
   const favoriteCourses = coursePage.courses.filter((course) =>
     favoriteCourseIds.has(course.id),
   );
-
-  const currentCourses = coursePage.courses.filter(
-    (course) =>
-      !favoriteCourseIds.has(course.id) && !archivedCourseIds.has(course.id),
+  const otherCourses = coursePage.courses.filter(
+    (course) => !favoriteCourseIds.has(course.id),
   );
-
-  const archivedCourses = coursePage.courses.filter(
-    (course) =>
-      !favoriteCourseIds.has(course.id) && archivedCourseIds.has(course.id),
+  const currentAcademicYearStart = getCurrentAcademicYearStart();
+  const academicYearGroups = groupByAcademicYear(otherCourses);
+  const currentAcademicYearGroup = academicYearGroups.find(
+    ({ startYear }) => startYear === currentAcademicYearStart,
   );
+  const laterAcademicYearGroups = academicYearGroups.filter(
+    ({ startYear }) => startYear !== currentAcademicYearStart,
+  );
+  const pageCount = laterAcademicYearGroups.length + 1;
+  const selectedPage = Math.min(currentPage, pageCount);
+  const visibleYearGroups =
+    selectedPage === 1
+      ? currentAcademicYearGroup
+        ? [currentAcademicYearGroup]
+        : []
+      : [laterAcademicYearGroups[selectedPage - 2]].filter(Boolean);
 
-  const { page, pageCount } = coursePage.pagination;
+  const hasPageContent =
+    (selectedPage === 1 && favoriteCourses.length > 0) ||
+    visibleYearGroups.length > 0;
 
   return (
     <div className={styles["courses-overview"]}>
@@ -68,7 +170,7 @@ export function CoursesOverview({ coursePage }: CoursesOverviewProps) {
         className={styles["courses-overview__section"]}
         aria-labelledby="teacher-courses-heading"
       >
-        {favoriteCourses.length > 0 ? (
+        {selectedPage === 1 && favoriteCourses.length > 0 ? (
           <section aria-labelledby="favorite-courses-heading">
             <Title
               className={styles["courses-overview__subheading"]}
@@ -76,61 +178,65 @@ export function CoursesOverview({ coursePage }: CoursesOverviewProps) {
               id="favorite-courses-heading"
             >
               <SectionTitle icon={<PiStarFill />}>
-                {messages.courses.favoriteCourses}
+                {formatMessage(messages.courses.favoriteCoursesCount, {
+                  count: favoriteCourses.length,
+                })}
               </SectionTitle>
             </Title>
             <List items={createCourseListItems(favoriteCourses)} />
           </section>
         ) : null}
 
-        {currentCourses.length > 0 ? (
-          <section aria-labelledby="current-courses-heading">
-            <Title
-              className={styles["courses-overview__subheading"]}
-              level={3}
-              id="current-courses-heading"
-            >
-              <SectionTitle icon={<PiBookOpenText />}>
-                {messages.courses.currentCourses}
-              </SectionTitle>
-            </Title>
-            <List items={createCourseListItems(currentCourses)} />
-          </section>
-        ) : null}
-
-        {groupByTerm(archivedCourses).map(([termName, termCourses]) => {
-          const headingId = `archive-${
-            termCourses[0].term?.id ??
-            termName.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-          }`;
+        {visibleYearGroups.map(({ startYear, courses }) => {
+          const headingId =
+            startYear === null
+              ? "archive-unknown-academic-year"
+              : `archive-academic-year-${startYear}`;
+          const yearLabel =
+            startYear === null
+              ? formatMessage(messages.courses.unknownAcademicYearCount, {
+                  count: courses.length,
+                })
+              : formatMessage(messages.courses.academicYearCount, {
+                  year: `${startYear}-${startYear + 1}`,
+                  count: courses.length,
+                });
+          const icon =
+            startYear === currentAcademicYearStart ? (
+              <PiBookOpenText />
+            ) : (
+              <PiArchive />
+            );
 
           return (
             <section
               className={styles["courses-overview__archive-group"]}
               aria-labelledby={headingId}
-              key={termName}
+              key={headingId}
             >
               <Title
                 className={styles["courses-overview__subheading"]}
                 level={3}
                 id={headingId}
               >
-                <SectionTitle icon={<PiArchive />}>{termName}</SectionTitle>
+                <SectionTitle icon={icon}>{yearLabel}</SectionTitle>
               </Title>
-              <List items={createCourseListItems(termCourses)} />
+              <List items={createCourseListItems(courses)} />
             </section>
           );
         })}
 
         {coursePage.pagination.total === 0 ? (
           <EmptyMessage>{messages.courses.noCourses}</EmptyMessage>
+        ) : !hasPageContent ? (
+          <EmptyMessage>{messages.courses.noCurrentYearCourses}</EmptyMessage>
         ) : null}
 
         <Pagination
           ariaLabel={messages.courses.paginationLabel}
-          currentPage={page}
+          currentPage={selectedPage}
           currentPageLabel={formatMessage(messages.courses.pageStatus, {
-            page,
+            page: selectedPage,
             pageCount,
           })}
           hrefForPage={(nextPage) => `/courses?page=${nextPage}`}
