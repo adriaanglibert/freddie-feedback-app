@@ -14,10 +14,6 @@
     font-size: var(--font-size-lg);
 }
 
-.courses-overview__empty {
-    color: var(--color-text-muted);
-}
-
 .courses-overview__archive-group+.courses-overview__archive-group {
     margin-top: var(--space-xl);
 }

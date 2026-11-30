@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import {
   Eyebrow,
-  Link,
+  GoBack,
   LoadingFallback,
   RunningText,
   Title,
 } from "@/components";
-import { PiArrowLeft } from "react-icons/pi";
 import { notFound } from "next/navigation";
 import { messages } from "@/messages";
 import { getAllCourseAssignments, getTeacherCourse } from "@/lib/canvas/server";
@@ -59,10 +58,7 @@ async function AssignmentPageContent({ params }: AssignmentPageProps) {
 
   return (
     <div className={styles.assignment}>
-      <Link className={styles.assignment__back} href={`/courses/${course.id}`}>
-        <PiArrowLeft aria-hidden="true" focusable="false" />
-        {course.name}
-      </Link>
+      <GoBack href={`/courses/${course.id}`}>{course.name}</GoBack>
       <div className={styles.assignment__heading}>
         <Eyebrow>{messages.assignment.eyebrow}</Eyebrow>
         <Title>{assignment.name}</Title>

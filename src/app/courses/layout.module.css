@@ -1,4 +1,8 @@
 .workspace {
+  --navbar-height: calc(
+    var(--space-5xl) + var(--space-md) + var(--space-md) + 1px
+  );
+
   min-height: 100vh;
   min-height: 100svh;
 
@@ -7,7 +11,12 @@
 }
 
 .workspace__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
   display: flex;
+  min-height: var(--navbar-height);
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2xl);

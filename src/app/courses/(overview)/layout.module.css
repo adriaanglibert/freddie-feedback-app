@@ -30,6 +30,11 @@
 }
 
 .courses-overview-layout__recent {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-xl));
+  max-height: 70svh;
+  overflow: auto;
+
   padding: var(--space-2xl);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);

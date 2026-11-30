@@ -1,6 +1,8 @@
 export { Button } from "./Button";
 export type { ButtonProps, ButtonVariant } from "./Button";
 export { Container } from "./Container";
+export { EmptyMessage } from "./EmptyMessage";
+export { GoBack } from "./GoBack";
 export { Link } from "./Link";
 export { List } from "./List";
 export type { ListItem } from "./List";

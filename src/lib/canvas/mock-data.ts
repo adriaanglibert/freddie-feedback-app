@@ -16,7 +16,7 @@ export type MockCourseRecord = {
 };
 
 const mockFavoriteCourseIdsByTeacher: Record<string, number[]> = {
-  "teacher-ada": [4101, 4105, 4109],
+  "teacher-ada": [4101],
   "teacher-elin": [5101],
 };
 
@@ -26,26 +26,37 @@ const mockPrincipalsByToken: Record<string, MockPrincipal> = {
   "mock-student-sample-token": { id: "student-sample", role: "student" },
 };
 
-const assignmentNames = [
+const defaultAssignmentNames = [
   "Voorbeeldopdracht: Reflectie op lesobservatie",
   "Voorbeeldopdracht: Een activerend lesontwerp",
   "Voorbeeldopdracht: Leerdoelen formuleren",
   "Voorbeeldopdracht: Een plan voor evaluatie",
 ];
 
+const assignmentNamesByCourse: Record<string, string[]> = {
+  "@Work3": [
+    "Praktijkcase: een werkproces verbeteren",
+    "Reflectie op professionele groei",
+  ],
+  "Content Management Systems": [
+    "Een website opzetten in WordPress",
+    "Contentstructuur en redactionele kalender",
+  ],
+  "Graphic Design": [
+    "Visuele identiteit voor een fictief merk",
+    "Campagneposter voor een evenement",
+  ],
+  "Vector Graphics": [
+    "Een iconenset ontwerpen",
+    "Een illustratie met Bézier-curves",
+  ],
+};
+
 const adaCourseNames = [
-  "Feedback in de praktijk",
-  "Didactiek en leerontwerp",
-  "Evaluatie en assessment",
-  "Curriculumontwikkeling",
-  "Taalgericht lesgeven",
-  "Onderzoekend leren",
-  "Inclusief onderwijs",
-  "Digitale didactiek",
-  "Stagebegeleiding",
-  "Coaching van studenten",
-  "Klasmanagement",
-  "Reflectie op onderwijs",
+  "@Work3",
+  "Content Management Systems",
+  "Graphic Design",
+  "Vector Graphics",
 ];
 
 const elinCourseNames = [
@@ -90,7 +101,9 @@ function buildTeacherCourses(
     const termId = startYear * 10 + (startsInSecondSemester ? 2 : 1);
     const enrollmentState = isCompleted ? "completed" : "active";
     const courseUpdatedAt = dateAtOffset(-(index * 4));
-    const assignments = assignmentNames
+    const courseAssignmentNames =
+      assignmentNamesByCourse[courseName] ?? defaultAssignmentNames;
+    const assignments = courseAssignmentNames
       .slice(0, 2)
       .map((name, assignmentIndex) => {
         const daysAgo = index * 4 + assignmentIndex + 1;
@@ -120,7 +133,7 @@ function buildTeacherCourses(
       enrollmentState,
       course: {
         id: courseId,
-        name: `Voorbeeldcursus: ${courseName}`,
+        name: `${courseName}`,
         course_code: `DEMO-${courseId}`,
         workflow_state: isCompleted ? "completed" : "available",
         account_id: 1,

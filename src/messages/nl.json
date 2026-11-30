@@ -24,13 +24,12 @@
         "signOut": "Afmelden"
     },
     "courses": {
-        "eyebrow": "Voorbeeldomgeving",
-        "title": "Cursussen en opdrachten",
+        "title": "Jouw opdrachten en cursussen.",
         "description": "Ga verder met recente opdrachten of kies een cursus.",
         "recentAssignments": "Recente opdrachten",
         "noRecentAssignments": "Er zijn geen opdrachten beschikbaar.",
         "allCourses": "Alle cursussen",
-        "favoriteCourses": "Favorieten",
+        "favoriteCourses": "Favoriete cursussen",
         "currentCourses": "Lopende cursussen",
         "noCourses": "Er zijn geen cursussen beschikbaar.",
         "unknownTerm": "Periode onbekend",

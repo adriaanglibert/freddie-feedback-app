@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import {
   Eyebrow,
+  GoBack,
   Link,
   LoadingFallback,
   RunningText,
   Title,
 } from "@/components";
-import { PiArrowLeft, PiArrowRight } from "react-icons/pi";
+import { PiArrowRight } from "react-icons/pi";
 import { notFound } from "next/navigation";
 import { formatMessage, messages } from "@/messages";
 import { getAllCourseAssignments, getTeacherCourse } from "@/lib/canvas/server";
@@ -45,19 +46,19 @@ async function CoursePageContent({ params }: CoursePageProps) {
 
   return (
     <div className={styles.course}>
-      <Link className={styles.course__back} href="/courses">
-        <PiArrowLeft aria-hidden="true" focusable="false" />
-        {messages.course.back}
-      </Link>
+      <GoBack href="/courses">{messages.course.back}</GoBack>
+
       <div className={styles.course__heading}>
-        <Eyebrow>{course.course_code}</Eyebrow>
         <Title>{course.name}</Title>
+
         <RunningText className={styles.course__description}>
           {messages.course.description}
         </RunningText>
       </div>
+
       <div className={styles["course__section-heading"]}>
         <Title level={2}>{messages.course.assignments}</Title>
+
         <span>
           {formatMessage(messages.course.assignmentCount, {
             count: assignments.length,

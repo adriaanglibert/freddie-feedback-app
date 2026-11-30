@@ -1,4 +1,10 @@
-import { List, Pagination, SectionTitle, Title } from "@/components";
+import {
+  EmptyMessage,
+  List,
+  Pagination,
+  SectionTitle,
+  Title,
+} from "@/components";
 import type { CanvasCourse, TeacherCoursePage } from "@/lib/canvas/types";
 import type { ListItem } from "@/components";
 import { formatMessage, messages } from "@/messages";
@@ -117,9 +123,7 @@ export function CoursesOverview({ coursePage }: CoursesOverviewProps) {
         })}
 
         {coursePage.pagination.total === 0 ? (
-          <p className={styles["courses-overview__empty"]}>
-            {messages.courses.noCourses}
-          </p>
+          <EmptyMessage>{messages.courses.noCourses}</EmptyMessage>
         ) : null}
 
         <Pagination

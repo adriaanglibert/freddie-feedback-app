@@ -1,4 +1,4 @@
-import { List, SectionTitle, Title } from "@/components";
+import { EmptyMessage, List, SectionTitle, Title } from "@/components";
 import type { ListItem } from "@/components";
 import { getRecentTeacherAssignments } from "@/lib/canvas/server";
 import { messages } from "@/messages";
@@ -10,6 +10,7 @@ import styles from "./RecentAssignments.module.css";
 export async function RecentAssignments() {
   await connection();
   const recentAssignments = await getRecentTeacherAssignments({ limit: 8 });
+
   const items: ListItem[] = recentAssignments.map(({ assignment, course }) => {
     const updatedAt = assignment.updated_at ?? assignment.created_at;
 
@@ -37,12 +38,11 @@ export async function RecentAssignments() {
           {messages.courses.recentAssignments}
         </SectionTitle>
       </Title>
+
       {items.length > 0 ? (
         <List items={items} />
       ) : (
-        <p className={styles["recent-assignments__empty"]}>
-          {messages.courses.noRecentAssignments}
-        </p>
+        <EmptyMessage>{messages.courses.noRecentAssignments}</EmptyMessage>
       )}
     </section>
   );
