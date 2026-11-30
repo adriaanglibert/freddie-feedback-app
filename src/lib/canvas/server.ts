@@ -1,4 +1,6 @@
 import "server-only";
+import { getCanvasPrincipal } from "@/lib/auth/canvas";
+import { getCanvasOrigin } from "./config";
 import type {
   CanvasAssignment,
   CanvasCourse,
@@ -21,31 +23,21 @@ type CoursePageOptions = CanvasRequestOptions & {
 };
 
 function getApiOrigin() {
-  const apiUrl = process.env.API_URL;
-
-  if (!apiUrl) {
-    throw new Error("API_URL must be configured on the server");
-  }
-
-  return new URL(apiUrl);
+  return getCanvasOrigin();
 }
 
-function getAccessToken(accessToken?: string) {
+async function getAccessToken(accessToken?: string) {
   if (accessToken) {
     return accessToken;
   }
 
-  const apiOrigin = getApiOrigin();
-  const isLocalMockApi = ["localhost", "127.0.0.1", "::1"].includes(
-    apiOrigin.hostname,
-  );
-  const mockAccessToken = process.env.MOCK_CANVAS_ACCESS_TOKEN;
+  const principal = await getCanvasPrincipal();
 
-  if (isLocalMockApi && mockAccessToken) {
-    return mockAccessToken;
+  if (principal) {
+    return principal.accessToken;
   }
 
-  throw new Error("A server-held Canvas access token is required");
+  throw new Error("An authenticated Canvas session is required");
 }
 
 function parseLinkRelations(linkHeader: string | null): CanvasLinkRelations {
@@ -126,7 +118,7 @@ export async function getTeacherCourses({
   perPage = 10,
   accessToken,
 }: CoursePageOptions = {}): Promise<CanvasPage<CanvasCourse>> {
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
   const url = createApiUrl("/courses", {
     enrollment_type: "teacher",
     "include[]": "term",
@@ -161,7 +153,7 @@ export async function getTeacherCoursePage({
     throw new Error("perPage must be between 1 and 100");
   }
 
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
   const [courses, favoriteCourses] = await Promise.all([
     getAllPages<CanvasCourse>(
       "/courses",
@@ -233,7 +225,7 @@ export async function getTeacherCourse(courseId: number, accessToken?: string) {
     throw new Error("courseId must be a positive integer");
   }
 
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
   const courses = await getAllPages<CanvasCourse>(
     "/courses",
     { enrollment_type: "teacher", "include[]": "term", per_page: "100" },
@@ -251,7 +243,7 @@ export async function getCourseAssignments(
     throw new Error("courseId must be a positive integer");
   }
 
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
   const url = createApiUrl(`/courses/${courseId}/assignments`, {
     page: String(page),
     per_page: String(perPage),
@@ -268,7 +260,7 @@ export async function getAllCourseAssignments(
     throw new Error("courseId must be a positive integer");
   }
 
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
 
   return getAllPages<CanvasAssignment>(
     `/courses/${courseId}/assignments`,
@@ -309,7 +301,7 @@ export async function getRecentTeacherAssignments({
     throw new Error("limit must be between 1 and 50");
   }
 
-  const token = getAccessToken(accessToken);
+  const token = await getAccessToken(accessToken);
   const courses = await getAllPages<CanvasCourse>(
     "/courses",
     { enrollment_type: "teacher", per_page: "100" },

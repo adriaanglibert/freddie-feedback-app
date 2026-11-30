@@ -8,6 +8,9 @@
         "title": "Veelvoorkomende feedback op een Canvas-opdracht terugkoppelen aan de klas.",
         "description": "Freddie zal je globale- en criteria-specifieke feedback op een Canvas-opdracht bekijken, analyseren en samenvatten in een presentatie. Krijg eindelijk ruimte en tijd om klassikale feedback te geven, zonder de extra werklast.",
         "continue": "Naar je Canvas-cursussen",
+        "signIn": "Aanmelden met Canvas",
+        "oauthErrorTitle": "Aanmelden is niet gelukt",
+        "oauthErrorDescription": "Canvas heeft het aanmelden niet voltooid. Probeer het opnieuw.",
         "overviewLabel": "Beoogde werkwijze van Freddie",
         "signalsLabel": "Hoe werkt Freddie?",
         "signals": [

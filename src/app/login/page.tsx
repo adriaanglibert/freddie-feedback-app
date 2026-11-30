@@ -1,16 +1,30 @@
+import { Suspense } from "react";
 import {
   Button,
   Eyebrow,
   Container,
+  Notice,
   NumberedList,
   RunningText,
   Title,
 } from "@/components";
 import { PiArrowRight } from "react-icons/pi";
 import { messages } from "@/messages";
+import { CANVAS_AUTH_MODES, getCanvasAuthMode } from "@/lib/auth/mode";
+import { redirect } from "next/navigation";
 import styles from "./page.module.css";
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+export default function LoginPage({ searchParams }: LoginPageProps) {
+  const mode = getCanvasAuthMode();
+
+  if (mode === CANVAS_AUTH_MODES.PERSONAL) {
+    redirect("/courses");
+  }
+
   return (
     <main className={styles.login}>
       <Container className={styles.login__container}>
@@ -23,8 +37,19 @@ export default function LoginPage() {
             {messages.login.description}
           </RunningText>
 
-          <Button href="/courses" className={styles.login__actions}>
-            {messages.login.continue}
+          <Suspense fallback={null}>
+            <OAuthErrorNotice searchParams={searchParams} />
+          </Suspense>
+
+          <Button
+            href={
+              mode === CANVAS_AUTH_MODES.OAUTH ? "/auth/canvas" : "/courses"
+            }
+            className={styles.login__actions}
+          >
+            {mode === CANVAS_AUTH_MODES.OAUTH
+              ? messages.login.signIn
+              : messages.login.continue}
             <PiArrowRight aria-hidden="true" focusable="false" />
           </Button>
         </section>
@@ -36,5 +61,22 @@ export default function LoginPage() {
         />
       </Container>
     </main>
+  );
+}
+
+async function OAuthErrorNotice({ searchParams }: LoginPageProps) {
+  const { error } = await searchParams;
+
+  if (error !== "canvas") {
+    return null;
+  }
+
+  return (
+    <Notice
+      className={styles.login__notice}
+      title={messages.login.oauthErrorTitle}
+    >
+      {messages.login.oauthErrorDescription}
+    </Notice>
   );
 }

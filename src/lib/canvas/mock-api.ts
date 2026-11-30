@@ -17,7 +17,7 @@ export function authorizeMockTeacher(
       ok: false,
       response: Response.json(
         { errors: [{ message: "Not found" }] },
-        { status: 404 },
+        { status: 404, headers: { "Cache-Control": "no-store" } },
       ),
     };
   }
@@ -31,7 +31,7 @@ export function authorizeMockTeacher(
       ok: false,
       response: Response.json(
         { errors: [{ message: "Unauthorized" }] },
-        { status: 401 },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
       ),
     };
   }
@@ -41,7 +41,7 @@ export function authorizeMockTeacher(
       ok: false,
       response: Response.json(
         { errors: [{ message: "Forbidden" }] },
-        { status: 403 },
+        { status: 403, headers: { "Cache-Control": "no-store" } },
       ),
     };
   }
@@ -94,10 +94,14 @@ export function paginatedResponse<T>(
   return Response.json(records.slice(start, start + perPage), {
     headers: {
       Link: links.join(", "),
+      "Cache-Control": "no-store",
     },
   });
 }
 
 export function canvasError(message: string, status: number) {
-  return Response.json({ errors: [{ message }] }, { status });
+  return Response.json(
+    { errors: [{ message }] },
+    { status, headers: { "Cache-Control": "no-store" } },
+  );
 }

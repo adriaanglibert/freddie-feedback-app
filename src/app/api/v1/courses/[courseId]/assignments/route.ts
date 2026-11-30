@@ -5,6 +5,7 @@ import {
   parsePagination,
 } from "@/lib/canvas/mock-api";
 import { getMockCourseForTeacher } from "@/lib/canvas/mock-data";
+import { connection } from "next/server";
 
 type AssignmentsRouteContext = {
   params: Promise<{ courseId: string }>;
@@ -16,6 +17,7 @@ export async function GET(
   request: Request,
   { params }: AssignmentsRouteContext,
 ) {
+  await connection();
   const authorization = authorizeMockTeacher(request);
 
   if (!authorization.ok) {

@@ -20,6 +20,10 @@
   margin-top: var(--space-3xl);
 }
 
+.login__notice {
+  margin-top: var(--space-2xl);
+}
+
 @media (max-width: 720px) {
   .login {
     padding: var(--space-5xl) 0;

@@ -6,6 +6,7 @@ import {
 } from "@/lib/canvas/mock-api";
 import { getMockCoursesForTeacher } from "@/lib/canvas/mock-data";
 import type { CanvasCourse } from "@/lib/canvas/types";
+import { connection } from "next/server";
 
 const courseStates = new Set([
   "unpublished",
@@ -15,7 +16,8 @@ const courseStates = new Set([
 ]);
 const enrollmentStates = new Set(["active", "invited_or_pending", "completed"]);
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
+  await connection();
   const authorization = authorizeMockTeacher(request);
 
   if (!authorization.ok) {

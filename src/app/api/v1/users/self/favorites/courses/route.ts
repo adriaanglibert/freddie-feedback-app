@@ -4,8 +4,10 @@ import {
   parsePagination,
 } from "@/lib/canvas/mock-api";
 import { getMockFavoriteCoursesForTeacher } from "@/lib/canvas/mock-data";
+import { connection } from "next/server";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
+  await connection();
   const authorization = authorizeMockTeacher(request);
 
   if (!authorization.ok) {
