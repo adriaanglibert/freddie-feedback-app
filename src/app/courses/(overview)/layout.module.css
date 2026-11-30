@@ -5,13 +5,12 @@
 
 .courses-overview-layout__header {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-3xl);
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .courses-overview-layout__intro {
-  max-width: var(--max-width-xs);
+  max-width: var(--max-width-md);
   color: var(--color-text-muted);
   font-size: var(--font-size-base);
   line-height: var(--line-height-relaxed);

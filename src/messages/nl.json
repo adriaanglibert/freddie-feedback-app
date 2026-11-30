@@ -27,8 +27,8 @@
         "signOut": "Afmelden"
     },
     "courses": {
-        "title": "Jouw opdrachten en cursussen.",
-        "description": "Ga verder met recente opdrachten of kies een cursus.",
+        "welcome": "Hoi {name}, selecteer een cursus om jouw feedback samen te vatten.",
+        "description": "Selecteer een opdracht waarop je reeds feedback gaf, Freddie Feedback zal de feedback analyseren, structureren en samenvatten in een presentatie die je kunt gebruiken voor klassikale feedback.",
         "recentAssignments": "Recente opdrachten",
         "noRecentAssignments": "Er zijn geen opdrachten beschikbaar.",
         "allCourses": "Alle cursussen",

@@ -199,7 +199,7 @@ export const getCanvasPrincipal = cache(
       return {
         mode,
         id: mockPrincipal.id,
-        name: mockPrincipal.id,
+        name: mockPrincipal.name,
         accessToken,
       };
     }

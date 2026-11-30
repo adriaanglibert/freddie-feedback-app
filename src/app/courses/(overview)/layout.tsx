@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import { LoadingFallback, Title } from "@/components";
+import { LoadingFallback } from "@/components";
 import { messages } from "@/messages";
 import { OverviewRefreshBar } from "./OverviewRefreshBar";
 import { OverviewRefreshProvider } from "./OverviewRefreshProvider";
@@ -14,24 +14,22 @@ export default function CoursesOverviewLayout({
 }) {
   return (
     <div className={styles["courses-overview-layout"]}>
-      <header>
-        <Title>{messages.courses.title}</Title>
-      </header>
-
       <OverviewRefreshProvider
         refreshBar={
-          <Suspense
-            fallback={
-              <p
-                className={styles["courses-overview-layout__freshness"]}
-                aria-live="polite"
-              >
-                {messages.courses.loadingCacheStatus}
-              </p>
-            }
-          >
-            <OverviewRefreshBar />
-          </Suspense>
+          <header className={styles["courses-overview-layout__header"]}>
+            <Suspense
+              fallback={
+                <p
+                  className={styles["courses-overview-layout__freshness"]}
+                  aria-live="polite"
+                >
+                  {messages.courses.loadingCacheStatus}
+                </p>
+              }
+            >
+              <OverviewRefreshBar />
+            </Suspense>
+          </header>
         }
       >
         <div className={styles["courses-overview-layout__content"]}>

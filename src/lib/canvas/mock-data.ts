@@ -5,6 +5,7 @@ const REFERENCE_TIME = Date.UTC(2026, 10, 16, 12);
 
 export type MockPrincipal = {
   id: string;
+  name: string;
   role: "teacher" | "student";
 };
 
@@ -21,9 +22,21 @@ const mockFavoriteCourseIdsByTeacher: Record<string, number[]> = {
 };
 
 const mockPrincipalsByToken: Record<string, MockPrincipal> = {
-  "mock-teacher-ada-token": { id: "teacher-ada", role: "teacher" },
-  "mock-teacher-elin-token": { id: "teacher-elin", role: "teacher" },
-  "mock-student-sample-token": { id: "student-sample", role: "student" },
+  "mock-teacher-ada-token": {
+    id: "teacher-ada",
+    name: "Ada Voorbeeld",
+    role: "teacher",
+  },
+  "mock-teacher-elin-token": {
+    id: "teacher-elin",
+    name: "Elin Voorbeeld",
+    role: "teacher",
+  },
+  "mock-student-sample-token": {
+    id: "student-sample",
+    name: "Student Voorbeeld",
+    role: "student",
+  },
 };
 
 const defaultAssignmentNames = [
