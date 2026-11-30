@@ -1,5 +1,11 @@
 import "server-only";
 import { getCanvasPrincipal } from "@/lib/auth/canvas";
+import {
+  cacheCanvasPage,
+  clearCanvasCache,
+  getCanvasCacheFreshness,
+  type CanvasCacheFreshness,
+} from "./cache";
 import { getCanvasOrigin } from "./config";
 import type {
   CanvasAssignment,
@@ -55,6 +61,7 @@ function parseLinkRelations(linkHeader: string | null): CanvasLinkRelations {
 async function requestPage<T>(
   url: URL,
   accessToken: string,
+  { bypassCache = false }: { bypassCache?: boolean } = {},
 ): Promise<CanvasPage<T>> {
   const apiOrigin = getApiOrigin();
 
@@ -62,19 +69,28 @@ async function requestPage<T>(
     throw new Error("Canvas pagination link changed origin");
   }
 
-  const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    cache: "no-store",
-  });
+  return cacheCanvasPage(
+    url,
+    accessToken,
+    async () => {
+      const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+      });
 
-  if (!response.ok) {
-    throw new Error(`Canvas API request failed with status ${response.status}`);
-  }
+      if (!response.ok) {
+        throw new Error(
+          `Canvas API request failed with status ${response.status}`,
+        );
+      }
 
-  return {
-    data: (await response.json()) as T[],
-    links: parseLinkRelations(response.headers.get("link")),
-  };
+      return {
+        data: (await response.json()) as T[],
+        links: parseLinkRelations(response.headers.get("link")),
+      };
+    },
+    { bypassCache },
+  );
 }
 
 function createApiUrl(
@@ -96,12 +112,15 @@ async function getAllPages<T>(
   path: string,
   searchParams: Record<string, string>,
   accessToken: string,
+  { bypassCache = false }: { bypassCache?: boolean } = {},
 ) {
   const records: T[] = [];
   let url: URL | undefined = createApiUrl(path, searchParams);
 
   for (let pageCount = 0; url && pageCount < MAX_PAGES; pageCount += 1) {
-    const currentPage: CanvasPage<T> = await requestPage<T>(url, accessToken);
+    const currentPage: CanvasPage<T> = await requestPage<T>(url, accessToken, {
+      bypassCache,
+    });
     records.push(...currentPage.data);
     url = currentPage.links.next ? new URL(currentPage.links.next) : undefined;
   }
@@ -230,6 +249,7 @@ export async function getTeacherCourse(courseId: number, accessToken?: string) {
     "/courses",
     { enrollment_type: "teacher", "include[]": "term", per_page: "100" },
     token,
+    { bypassCache: true },
   );
 
   return courses.find((course) => course.id === courseId);
@@ -304,7 +324,11 @@ export async function getRecentTeacherAssignments({
   const token = await getAccessToken(accessToken);
   const courses = await getAllPages<CanvasCourse>(
     "/courses",
-    { enrollment_type: "teacher", per_page: "100" },
+    {
+      enrollment_type: "teacher",
+      "include[]": "term",
+      per_page: "100",
+    },
     token,
   );
   const assignmentsByCourse = await mapWithConcurrency(
@@ -337,4 +361,37 @@ export async function getRecentTeacherAssignments({
         Date.parse(left.assignment.updated_at ?? left.assignment.created_at),
     )
     .slice(0, limit);
+}
+
+export async function getCanvasOverviewCacheState({
+  accessToken,
+  perPage = 8,
+}: CanvasRequestOptions & {
+  perPage?: number;
+} = {}): Promise<CanvasCacheFreshness> {
+  const token = await getAccessToken(accessToken);
+
+  await Promise.all([
+    getTeacherCoursePage({ page: 1, perPage, accessToken: token }),
+    getRecentTeacherAssignments({ limit: 8, accessToken: token }),
+  ]);
+
+  return getCanvasCacheFreshness(token, getApiOrigin());
+}
+
+export async function refreshCanvasOverviewCache({
+  accessToken,
+  perPage = 8,
+}: CanvasRequestOptions & {
+  perPage?: number;
+} = {}): Promise<CanvasCacheFreshness> {
+  const token = await getAccessToken(accessToken);
+  clearCanvasCache(token, getApiOrigin());
+
+  try {
+    return await getCanvasOverviewCacheState({ accessToken: token, perPage });
+  } catch (error) {
+    clearCanvasCache(token, getApiOrigin());
+    throw error;
+  }
 }

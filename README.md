@@ -14,6 +14,8 @@ Copy `.env.example` to `.env.local` for local development. The default `CANVAS_A
 
 All Canvas API access stays server-side. The mock API is request-time and `no-store`; Canvas data is not fetched from Client Components. Do not use real student data or enable live Canvas access until the required Canvas, IT, and privacy approvals are confirmed. Never commit or share access tokens.
 
+The overview caches course/favorite responses for five minutes and assignment-list responses for two minutes in a per-process memory cache scoped by Canvas origin and a one-way hash of the current access token. “Opnieuw inladen” bypasses that cache and refreshes both datasets; opening a course still rechecks the teacher course list. This cache is lost on server restart and is not shared across instances, so it is only suitable for the local proof of concept. Use a user-isolated persistent store before a multi-instance pilot.
+
 ## Next.js
 
 This project uses Next.js. For local development, run:
