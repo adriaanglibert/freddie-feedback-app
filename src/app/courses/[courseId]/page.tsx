@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import {
   Eyebrow,
+  EmptyMessage,
   GoBack,
   Link,
   LoadingFallback,
@@ -42,7 +43,9 @@ async function CoursePageContent({ params }: CoursePageProps) {
     notFound();
   }
 
-  const assignments = await getAllCourseAssignments(course.id);
+  const assignments = (await getAllCourseAssignments(course.id)).filter(
+    (assignment) => assignment.published,
+  );
 
   return (
     <div className={styles.course}>
@@ -65,37 +68,41 @@ async function CoursePageContent({ params }: CoursePageProps) {
           })}
         </span>
       </div>
-      <ul className={styles.course__list}>
-        {assignments.map((assignment, index) => (
-          <li className={styles.course__item} key={assignment.id}>
-            <Link
-              className={styles.course__link}
-              href={`/courses/${course.id}/assignments/${assignment.id}`}
-            >
-              <span className={styles.course__index}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className={styles.course__details}>
-                <span className={styles.course__name}>{assignment.name}</span>
-                <span className={styles.course__meta}>
-                  {assignment.due_at
-                    ? formatMessage(messages.course.dueAt, {
-                        date: formatDate(assignment.due_at, {
-                          dateStyle: "medium",
-                        }),
-                      })
-                    : messages.course.noDueDate}
+      {assignments.length > 0 ? (
+        <ul className={styles.course__list}>
+          {assignments.map((assignment, index) => (
+            <li className={styles.course__item} key={assignment.id}>
+              <Link
+                className={styles.course__link}
+                href={`/courses/${course.id}/assignments/${assignment.id}`}
+              >
+                <span className={styles.course__index}>
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-              </span>
-              <PiArrowRight
-                className={styles.course__arrow}
-                aria-hidden="true"
-                focusable="false"
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <span className={styles.course__details}>
+                  <span className={styles.course__name}>{assignment.name}</span>
+                  <span className={styles.course__meta}>
+                    {assignment.due_at
+                      ? formatMessage(messages.course.dueAt, {
+                          date: formatDate(assignment.due_at, {
+                            dateStyle: "medium",
+                          }),
+                        })
+                      : messages.course.noDueDate}
+                  </span>
+                </span>
+                <PiArrowRight
+                  className={styles.course__arrow}
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyMessage>{messages.course.noPublishedAssignments}</EmptyMessage>
+      )}
     </div>
   );
 }

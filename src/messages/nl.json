@@ -62,6 +62,7 @@
         "back": "Alle cursussen",
         "description": "Kies een opdracht om de details te bekijken.",
         "assignments": "Opdrachten",
+        "noPublishedAssignments": "Er zijn geen gepubliceerde opdrachten.",
         "assignmentCount": "{count} opdrachten",
         "dueAt": "Deadline: {date}",
         "noDueDate": "Geen deadline",
